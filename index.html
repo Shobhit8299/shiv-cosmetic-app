@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c3aed">
+<title>Shiv Cosmetic & Gift Center</title>
+<style>
+:root{--p:#7c3aed;--ink:#211b2b;--muted:#746d7d;--bg:#f7f5fa;--line:#e9e4ef}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#6d28d9,#a855f7);color:white;padding:22px 16px 18px;border-radius:0 0 22px 22px}
+header h1{font-size:21px;margin:0 0 5px}header p{margin:0;font-size:13px;opacity:.9}
+main{max-width:760px;margin:auto;padding:14px 14px 90px}.tabs{display:flex;gap:8px;margin:14px 0;position:sticky;top:0;background:var(--bg);padding:7px 0;z-index:2}
+button,.btn{border:0;border-radius:12px;padding:11px 14px;font:inherit;font-weight:650;cursor:pointer}
+.tab{background:white;color:var(--muted);flex:1;border:1px solid var(--line)}.tab.active,.primary{background:var(--p);color:white}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;font:inherit;margin:5px 0 11px;color:var(--ink)}
+label{font-size:13px;font-weight:650} .muted{color:var(--muted);font-size:13px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}
+.panel,.product,.cartbox{background:white;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product{padding:10px;margin:0;overflow:hidden}
+.photo{height:112px;border-radius:11px;background:#f1eafa;display:grid;place-items:center;font-size:35px;color:#9b79c9;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}.product h3{font-size:14px;margin:9px 0 3px}.price{font-weight:750;color:#6d28d9}.small{font-size:12px;color:var(--muted)}
+.product button{width:100%;margin-top:8px;padding:9px}
+.hidden{display:none!important}.pill{display:inline-block;background:#f1eafa;color:#6d28d9;padding:4px 8px;border-radius:20px;font-size:11px}
+h2{font-size:18px;margin:12px 0}.total{font-size:19px;font-weight:800}
+.actions{display:flex;gap:8px}.actions button{flex:1}.danger{background:#fff0f0;color:#b42318}
+.itemline{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;font-size:11px;color:var(--muted)}
+.notice{background:#fff7df;border:1px solid #f4dfa0;padding:11px;border-radius:12px;font-size:12px;color:#72551b}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header style="display:flex;align-items:center;gap:12px"><img src="logo.png" alt="Shiv Cosmetic & Gift Center logo" style="width:76px;height:76px;object-fit:contain;border-radius:14px;background:#fff"><div><h1>Shiv Cosmetic & Gift Center</h1><p>कॉस्मेटिक • गिफ्ट • ब्यूटी प्रोडक्ट्स</p></div></header>
+<main>
+<div class="tabs">
+<button class="tab active" id="shopTab" onclick="show('shop')">ग्राहक शॉप</button>
+<button class="tab" id="adminTab" onclick="show('admin')">Admin</button>
+<button class="tab" id="cartTab" onclick="show('cart')">कार्ट <span id="cartCount">0</span></button>
+</div>
+<section id="shop">
+<div class="row"><input id="search" placeholder="सामान खोजें..." oninput="renderProducts()"><select id="category" onchange="renderProducts()" style="max-width:145px"><option value="">सभी कैटेगरी</option><option>मेकअप</option><option>स्किन केयर</option><option>हेयर केयर</option><option>ज्वेलरी</option><option>गिफ्ट</option><option>अन्य</option></select></div>
+<div class="muted">बिलग्राम और आसपास • दुकान से पिकअप / घर तक डिलीवरी</div>
+<div class="grid" id="products"></div>
+</section>
+<section id="admin" class="hidden">
+<h2>Admin Panel</h2>
+<div class="notice">यह शुरुआती डेमो है। अभी जो सामान जोड़ेंगे वह इसी ब्राउज़र/फोन में सेव होगा। सभी ग्राहकों के फोन पर लाइव दिखाने के लिए ऑनलाइन डेटाबेस और होस्टिंग जोड़नी होगी।</div>
+<div class="panel">
+<h3 style="margin-top:0">नया सामान जोड़ें</h3>
+<label>सामान का नाम</label><input id="pname" placeholder="जैसे: लिपस्टिक">
+<div class="row"><div><label>कैटेगरी</label><select id="pcat"><option>मेकअप</option><option>स्किन केयर</option><option>हेयर केयर</option><option>ज्वेलरी</option><option>गिफ्ट</option><option>अन्य</option></select></div><div><label>स्टॉक (पीस)</label><input id="pqty" type="number" min="0" placeholder="10"></div></div>
+<div class="row"><div><label>खरीद मूल्य ₹</label><input id="pcost" type="number" min="0" placeholder="80"></div><div><label>बिक्री मूल्य ₹</label><input id="pprice" type="number" min="0" placeholder="120"></div></div>
+<label>फोटो चुनें</label><input id="pimage" type="file" accept="image/*">
+<button class="primary" style="width:100%" onclick="addProduct()">+ सामान सेव करें</button>
+</div>
+<h2>आपका स्टॉक</h2><div id="inventory"></div>
+<div class="panel"><h3>दुकान की जानकारी</h3><p class="small">पता: Shop No. 2, नगर पालिका परिषद के पास, ललन पान की दुकान के सामने, नाले के ऊपर, बिलग्राम, हरदोई, उत्तर प्रदेश।</p><label>WhatsApp नंबर (देश कोड सहित, जैसे 91XXXXXXXXXX)</label><input id="wa" placeholder="91XXXXXXXXXX"><button class="primary" onclick="saveSettings()">नंबर सेव करें</button><p class="small">ग्राहक का ऑर्डर इस नंबर पर WhatsApp संदेश के रूप में भेजा जाएगा।</p></div>
+</section>
+<section id="cart" class="hidden"><h2>आपका कार्ट</h2><div id="cartItems" class="cartbox"></div><div class="panel">
+<h3>ऑर्डर विवरण</h3><label>आपका नाम</label><input id="custName" placeholder="नाम">
+<label>मोबाइल नंबर</label><input id="custPhone" type="tel" placeholder="10 अंकों का मोबाइल नंबर">
+<label>ऑर्डर लेने का तरीका</label><select id="fulfil" onchange="toggleAddress()"><option>घर तक डिलीवरी</option><option>दुकान से पिकअप</option></select>
+<div id="addressBox"><label>पूरा पता / गाँव</label><textarea id="address" rows="2" placeholder="मोहल्ला, गाँव, बिलग्राम"></textarea></div>
+<label>पेमेंट का तरीका</label><select id="pay"><option>Cash on Delivery</option><option>UPI</option></select>
+<div class="row"><span class="muted">कुल रकम</span><span class="total" id="grandTotal">₹0</span></div>
+<button class="primary" style="width:100%;margin-top:10px" onclick="placeOrder()">WhatsApp पर ऑर्डर भेजें</button>
+</div></section>
+</main><footer>Shiv Cosmetic & Gift Center • बिलग्राम, हरदोई • 6392888422</footer>
+<script>
+let products=JSON.parse(localStorage.getItem('scgc_products')||'[]');
+let cart=JSON.parse(localStorage.getItem('scgc_cart')||'{}');
+let settings=JSON.parse(localStorage.getItem('scgc_settings')||'{}');
+function save(){localStorage.setItem('scgc_products',JSON.stringify(products));localStorage.setItem('scgc_cart',JSON.stringify(cart))}
+function show(s){['shop','admin','cart'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==s));['shopTab','adminTab','cartTab'].forEach((x,i)=>document.getElementById(x).classList.toggle('active',['shop','admin','cart'][i]===s));if(s==='admin')renderInventory();if(s==='cart')renderCart()}
+function renderProducts(){let q=(document.getElementById('search').value||'').toLowerCase(),c=document.getElementById('category').value;let list=products.filter(p=>p.name.toLowerCase().includes(q)&&(!c||p.cat===c));document.getElementById('products').innerHTML=list.length?list.map(p=>`<div class="product"><div class="photo">${p.image?`<img src="${p.image}">`:'💄'}</div><h3>${esc(p.name)}</h3><div class="small">${esc(p.cat)} • ${p.qty>0?'उपलब्ध':'स्टॉक खत्म'}</div><div class="price">₹${p.price}</div><button class="primary" ${p.qty<1?'disabled':''} onclick="addCart('${p.id}')">कार्ट में जोड़ें</button></div>`).join(''):'<div class="panel muted">अभी सामान नहीं जोड़ा गया है। Admin में जाकर सामान जोड़ें।</div>'}
+function addProduct(){let name=pname.value.trim(),price=Number(pprice.value),qty=Number(pqty.value);if(!name||!price||qty<0){alert('नाम, बिक्री मूल्य और सही स्टॉक भरें।');return}let file=pimage.files[0];let finish=image=>{products.push({id:Date.now().toString(),name,cat:pcat.value,qty,cost:Number(pcost.value)||0,price,image});save();['pname','pqty','pcost','pprice','pimage'].forEach(id=>document.getElementById(id).value='');renderInventory();renderProducts();alert('सामान सेव हो गया।')};if(file){let r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file)}else finish('')}
+function renderInventory(){inventory.innerHTML=products.length?products.map(p=>`<div class="itemline"><div><b>${esc(p.name)}</b><div class="small">${esc(p.cat)} • स्टॉक ${p.qty} • ₹${p.price}</div></div><button class="danger" onclick="delProduct('${p.id}')">हटाएँ</button></div>`).join(''):'<p class="muted">स्टॉक खाली है।</p>'}
+function delProduct(id){if(confirm('यह सामान हटाएँ?')){products=products.filter(p=>p.id!==id);save();renderInventory();renderProducts()}}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p||p.qty<1)return;cart[id]=(cart[id]||0)+1;save();cartCount.textContent=Object.values(cart).reduce((a,b)=>a+b,0);alert('कार्ट में जोड़ दिया गया।')}
+function renderCart(){let ids=Object.keys(cart).filter(id=>products.some(p=>p.id===id));let total=0;cartItems.innerHTML=ids.length?ids.map(id=>{let p=products.find(x=>x.id===id),n=cart[id];total+=p.price*n;return `<div class="itemline"><div><b>${esc(p.name)}</b><div class="small">₹${p.price} × ${n}</div></div><div><button onclick="changeQty('${id}',-1)">−</button> ${n} <button onclick="changeQty('${id}',1)">+</button></div></div>`}).join(''):'कार्ट खाली है।';grandTotal.textContent='₹'+total}
+function changeQty(id,d){let p=products.find(x=>x.id===id);cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];else if(cart[id]>p.qty)cart[id]=p.qty;save();cartCount.textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderCart()}
+function toggleAddress(){addressBox.classList.toggle('hidden',fulfil.value==='दुकान से पिकअप')}
+function placeOrder(){let ids=Object.keys(cart);if(!ids.length){alert('पहले कार्ट में सामान जोड़ें।');return}if(!custName.value.trim()||custPhone.value.trim().length<10){alert('नाम और सही मोबाइल नंबर भरें।');return}if(fulfil.value==='घर तक डिलीवरी'&&!address.value.trim()){alert('डिलीवरी का पता भरें।');return}let lines=ids.map(id=>{let p=products.find(x=>x.id===id);return `${p.name} x ${cart[id]} = ₹${p.price*cart[id]}`});let total=ids.reduce((s,id)=>s+products.find(p=>p.id===id).price*cart[id],0);let msg=`नया ऑर्डर - Shiv Cosmetic & Gift Center%0Aनाम: ${encodeURIComponent(custName.value)}%0Aमोबाइल: ${encodeURIComponent(custPhone.value)}%0Aतरीका: ${encodeURIComponent(fulfil.value)}%0Aपता: ${encodeURIComponent(address.value||'दुकान से पिकअप')}%0Aपेमेंट: ${encodeURIComponent(pay.value)}%0A%0A${encodeURIComponent(lines.join('\n'))}%0Aकुल: ₹${total}`;let num=(settings.wa||'').replace(/\D/g,'');if(!num){alert('पहले Admin में अपना WhatsApp नंबर सेव करें।');show('admin');return}window.open(`https://wa.me/${num}?text=${msg}`,'_blank');ids.forEach(id=>{let p=products.find(x=>x.id===id);p.qty=Math.max(0,p.qty-cart[id])});cart={};save();cartCount.textContent='0';renderProducts();renderCart()}
+function saveSettings(){settings.wa=wa.value.trim();localStorage.setItem('scgc_settings',JSON.stringify(settings));alert('WhatsApp नंबर सेव हो गया।')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+wa.value=settings.wa||'916392888422';cartCount.textContent=Object.values(cart).reduce((a,b)=>a+b,0);renderProducts();renderCart();
+</script></body></html>
